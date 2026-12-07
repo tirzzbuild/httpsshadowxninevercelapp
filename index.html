@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914">
+<title>SHADOW X NINE — Private Interface</title>
+<style>
+:root{--bg:#050914;--panel:#0a1424;--line:#163451;--blue:#24b8ff;--cyan:#67e4ff;--muted:#8aa4bb;--text:#eaf7ff;--green:#48e6a1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#10375a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#1c5c8033 1px,transparent 1px),linear-gradient(90deg,#1c5c8033 1px,transparent 1px);background-size:36px 36px}
+.wrap{width:min(940px,92%);margin:0 auto;padding:42px 0 60px}.brand{text-align:center;letter-spacing:.28em;font-weight:800;font-size:clamp(25px,5vw,40px);text-shadow:0 0 22px #24b8ff77}.sub{text-align:center;color:var(--muted);letter-spacing:.18em;font-size:11px;margin:7px 0 30px}
+.panel{background:linear-gradient(145deg,#0c1b2d,#07101d);border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 14px 50px #0008,0 0 24px #168bd51a;margin:18px 0}
+h2{font-size:13px;letter-spacing:.16em;color:var(--cyan);margin:0 0 18px}.field{display:block;margin:13px 0;color:var(--muted);font-size:11px;letter-spacing:.13em}input{display:block;width:100%;margin-top:7px;padding:13px 14px;background:#050c17;border:1px solid #1a3b58;border-radius:8px;color:var(--text);outline:none;font:inherit}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #24b8ff1c}
+button{border:1px solid #2aaee8;background:linear-gradient(100deg,#0878b9,#124a82);color:white;border-radius:8px;padding:12px 18px;font-weight:750;letter-spacing:.1em;cursor:pointer}button:hover{filter:brightness(1.18)}button:disabled{opacity:.55;cursor:default}.wide{width:100%;margin-top:8px}
+.hidden{display:none!important}.error{color:#ff9292;font-size:12px;min-height:18px;margin-top:10px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.online{color:var(--green);font-size:11px;letter-spacing:.12em}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.stat{background:#071321;border:1px solid var(--line);border-radius:10px;padding:16px}.stat small{display:block;color:var(--muted);letter-spacing:.12em;font-size:10px}.stat strong{display:block;font-size:24px;margin-top:6px;color:var(--cyan)}
+.console{background:#030912;border:1px solid #12314a;border-radius:9px;padding:15px;min-height:110px;color:#9fdcff;font:12px/1.8 ui-monospace,monospace;white-space:pre-wrap}.muted{color:var(--muted);font-size:12px}.pill{border:1px solid #1c5475;border-radius:20px;padding:5px 10px;color:var(--cyan);font-size:10px;letter-spacing:.1em}
+footer{text-align:center;color:#55718a;font-size:10px;letter-spacing:.16em;margin-top:28px}
+@media(max-width:600px){.wrap{padding-top:28px}.panel{padding:17px}.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.stat strong{margin:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">SHADOW X NINE</div>
+  <div class="sub">PRIVATE INTERFACE / AUTHENTICATION</div>
+
+  <section id="login" class="panel">
+    <h2>ACCESS CONTROL</h2>
+    <label class="field">USERNAME<input id="username" autocomplete="username" placeholder="Enter username"></label>
+    <label class="field">PASSWORD<input id="password" type="password" autocomplete="current-password" placeholder="Enter password"></label>
+    <button class="wide" id="loginBtn">ACCESS SYSTEM</button>
+    <div class="error" id="error" role="status"></div>
+    <p class="muted">Demo interface — login ini hanya untuk tampilan, bukan keamanan akun sungguhan.</p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <div class="top"><h2 style="margin:0">SHADOWXNINE CORE / BUILD 01</h2><span class="online">● SYSTEM ONLINE</span></div>
+      <div class="stats">
+        <div class="stat"><small>SYSTEM STATUS</small><strong>ONLINE</strong></div>
+        <div class="stat"><small>TOTAL RUNS</small><strong id="runs">00</strong></div>
+        <div class="stat"><small>ENGINE</small><strong id="engine">READY</strong></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>01 / SAFE DEMO</h2>
+      <p class="muted">Jalankan animasi simulasi lokal di halaman ini. Tidak mengirim perintah, menargetkan nomor, atau mengubah perangkat lain.</p>
+      <button id="runBtn">RUN VISUAL DEMO</button>
+      <button id="resetBtn" style="background:#111f30;border-color:#35516a;margin-left:7px">RESET</button>
+    </div>
+    <div class="panel">
+      <h2>02 / SYSTEM CONSOLE</h2>
+      <div class="console" id="console">[CORE] System initialized.
+[CORE] Local demo ready.
+[CORE] Awaiting command...</div>
+    </div>
+    <div class="panel">
+      <div class="top"><h2 style="margin:0">03 / SESSION HISTORY</h2><button id="logoutBtn" style="padding:8px 12px">LOG OUT</button></div>
+      <p class="muted" id="history">No session history available.</p>
+    </div>
+  </section>
+  <footer>SHADOWXNINE CORE · PRIVATE DEMO · LOCAL ONLY</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const DEMO_USER = "developer 1";
+const DEMO_PASS = "developer 1";
+let runs = 0;
+function log(line){ $("console").textContent += "\\n" + line; $("console").scrollTop = $("console").scrollHeight; }
+$("loginBtn").addEventListener("click", () => {
+  if ($("username").value === DEMO_USER && $("password").value === DEMO_PASS) {
+    $("login").classList.add("hidden"); $("dashboard").classList.remove("hidden");
+    $("error").textContent = ""; log("[AUTH] Demo session opened.");
+  } else $("error").textContent = "Username atau password salah.";
+});
+$("password").addEventListener("keydown", e => { if(e.key === "Enter") $("loginBtn").click(); });
+$("runBtn").addEventListener("click", () => {
+  runs++; $("runs").textContent = String(runs).padStart(2,"0");
+  $("engine").textContent = "RUNNING"; $("runBtn").disabled = true;
+  log("[DEMO] Visual simulation started.");
+  setTimeout(() => { $("engine").textContent = "READY"; $("runBtn").disabled = false; log("[DEMO] Simulation completed safely."); $("history").textContent = "Visual demo completed · " + new Date().toLocaleString("id-ID"); }, 900);
+});
+$("resetBtn").addEventListener("click", () => { runs=0; $("runs").textContent="00"; $("engine").textContent="READY"; $("console").textContent="[CORE] System initialized.\\n[CORE] Local demo ready.\\n[CORE] Awaiting command..."; $("history").textContent="No session history available."; });
+$("logoutBtn").addEventListener("click", () => { $("dashboard").classList.add("hidden"); $("login").classList.remove("hidden"); $("password").value=""; });
+</script>
+</body>
+</html>
